@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Demo Checkout</title></head>
+<body>
+<h1>Demo Checkout</h1>
+<p>Subtotal: $20.00</p>
+<label for="coupon">Coupon code</label>
+<input id="coupon">
+<button id="apply">Apply coupon</button>
+<p id="message" role="status"></p>
+<p id="total">Total: $20.00</p>
+<script>
+  document.querySelector("#apply").addEventListener("click", () => {
+    const coupon = document.querySelector("#coupon").value.trim().toUpperCase();
+    const valid = coupon === "SAVE10";
+    document.querySelector("#message").textContent = valid
+      ? "Coupon applied"
+      : coupon ? "Invalid coupon" : "Enter a coupon code";
+    document.querySelector("#total").textContent = valid
+      ? "Total: $18.00" : "Total: $20.00";
+  });
+</script>
+</body>
+</html>
